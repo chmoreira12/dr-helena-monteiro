@@ -71,7 +71,8 @@ img { display: block; max-width: 100%; }
 .module:last-child { border-bottom: 0; }
 .module-heading { max-width: 760px; margin-bottom: 28px; }
 .module-heading h2 { font-size: clamp(2rem, 3.6vw, 3.15rem); letter-spacing: -.035em; margin: 9px 0 12px; }
-.module-intro { font-size: .99rem; color: var(--muted); max-width: 620px; }
+.module-intro { font-size: .99rem; color: var(--muted); max-width: 720px; }
+.module-body { display: grid; gap: 14px; margin-top: 15px; max-width: 720px; font-size: .95rem; color: var(--muted); line-height: 1.8; }
 .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr)); gap: 20px; align-items: stretch; }
 .info-card { position: relative; overflow: hidden; background: var(--card-surface); border: 1px solid var(--card-border); border-radius: 16px; padding: 25px; display: flex; flex-direction: column; gap: 12px; min-height: 200px; box-shadow: 0 5px 18px var(--card-shadow), 0 1px 3px #30271e12; transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease; }
 .info-card::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, #b88b4e, #e4cba2); opacity: .78; transition: opacity .24s ease; }
@@ -94,7 +95,7 @@ img { display: block; max-width: 100%; }
 .card-detail { margin-top: 10px; color: var(--muted); font-size: .88rem; }
 .about-module { display: flex; justify-content: space-between; align-items: center; gap: 30px; margin-top: 28px; padding: clamp(28px, 4.5vw, 52px); border: 1px solid #c49a5740; border-radius: 20px; background: linear-gradient(120deg, var(--panel-navy), var(--navy)); color: var(--text-light); box-shadow: 0 12px 28px #30271e17; }
 .about-module .eyebrow { color: var(--gold-light); }
-.about-module .module-intro { color: #d4dce4; }
+.about-module .module-intro, .about-module .module-body { color: #d4dce4; }
 .about-module :focus-visible { outline-color: var(--gold-light); }
 .about-module .module-heading { margin: 0; }
 .about-symbol { display: grid; place-items: center; width: 112px; height: 112px; flex-shrink: 0; border: 1px solid #c49a5766; border-radius: 50%; color: var(--gold-light); background: #ffffff09; }
@@ -106,13 +107,11 @@ img { display: block; max-width: 100%; }
 .contact-module .module-intro { color: #d1d6dc; }
 .contact-module :focus-visible { outline-color: var(--gold-light); }
 .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; max-width: 370px; }
-.contact-number { font-size: .93rem; color: var(--text-light); width: 100%; }
-.contact-note { font-size: .78rem; color: #c5cdd6; width: 100%; }
 .site-footer { background: var(--navy-deep); }
 .footer-inner { padding-block: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
 .site-footer nav { gap: 16px; color: #d5d7db; }
 .site-footer a:hover { color: var(--gold-light); }
-.footer-note { width: 100%; padding-top: 14px; border-top: 1px solid #ffffff12; color: #b8bfc8; font-size: .72rem; }
+.footer-note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 18px; width: 100%; padding-top: 14px; border-top: 1px solid #ffffff12; color: #b8bfc8; font-size: .72rem; }
 @media (max-width: 1000px) {
   .container { width: calc(100% - 56px); }
   .main-navigation { gap: 16px; }
@@ -154,7 +153,7 @@ img { display: block; max-width: 100%; }
   .module-heading { margin-bottom: 20px; }
   .cards-grid { grid-template-columns: 1fr; gap: 12px; }
   .info-card { min-height: 0; padding: 20px; }
-  .about-module { gap: 18px; padding: 26px 20px; margin-top: 20px; }
+  .about-module { align-items: flex-start; flex-direction: column; gap: 18px; padding: 26px 20px; margin-top: 20px; }
   .about-symbol { width: 66px; height: 66px; }
   .about-symbol svg { width: 36px; height: 36px; }
   .contact-module { margin-top: 22px; padding: 25px; }

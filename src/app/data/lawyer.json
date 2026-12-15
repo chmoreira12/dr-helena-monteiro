@@ -49,11 +49,15 @@
     {
       "id": "sobre",
       "label": "Sobre mim",
-      "title": "Uma advocacia próxima e responsável.",
-      "intro": "Atuação jurídica com escuta atenta, clareza e respeito às particularidades de cada questão.",
+      "title": "Uma advocacia próxima, técnica e responsável.",
+      "intro": "Minha trajetória na advocacia é marcada pelo compromisso com a escuta, o estudo contínuo e a busca por soluções jurídicas adequadas à realidade de cada pessoa e empresa.",
       "kind": "about",
       "enabled": true,
-      "items": []
+      "items": [],
+      "paragraphs": [
+        "Atuo na consultoria jurídica e na condução de demandas judiciais e extrajudiciais, com foco em Direito de Família, Civil, Contratual e Empresarial. Meu trabalho abrange desde a orientação em conflitos familiares e patrimoniais até a elaboração de contratos e a assessoria preventiva a empresas.",
+        "Acredito que um atendimento individualizado começa pela compreensão das necessidades de cada cliente, com comunicação clara, análise criteriosa e acompanhamento em cada etapa."
+      ]
     },
     {
       "id": "trajetoria",

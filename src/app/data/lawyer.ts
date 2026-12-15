@@ -12,6 +12,7 @@ export interface PortfolioSection {
   label: string;
   title: string;
   intro: string;
+  paragraphs?: string[];
   kind: string;
   enabled: boolean;
   items: SectionItem[];

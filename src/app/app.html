@@ -54,6 +54,11 @@
             <p class="eyebrow">{{ section.label }}</p>
             <h2>{{ section.title }}</h2>
             @if (section.intro) { <p class="module-intro">{{ section.intro }}</p> }
+            @if (section.paragraphs?.length) {
+              <div class="module-body">
+                @for (paragraph of section.paragraphs; track $index) { <p>{{ paragraph }}</p> }
+              </div>
+            }
           </div>
           @switch (section.kind) {
             @case ('cards') {
@@ -84,9 +89,7 @@
               <div class="contact-actions">
                 @if (lawyer.demo) {
                   @if (portfolioWhatsappHref; as href) {
-                    <a class="button button-gold" [href]="href" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#whatsapp"></use></svg> Fale pelo WhatsApp</a>
-                    <p class="contact-number">{{ lawyer.portfolioWhatsapp }}</p>
-                    <p class="contact-note">Contato do responsável pelo site, não para atendimento jurídico.</p>
+                    <a class="button button-gold" [href]="href" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#whatsapp"></use></svg> WhatsApp do portfólio</a>
                   }
                 } @else {
                   @if (whatsappHref; as href) { <a class="button button-gold" [href]="href" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#whatsapp"></use></svg> WhatsApp</a> }
@@ -114,6 +117,6 @@
     </nav>
     @if (instagramHref; as href) { <a [href]="href" target="_blank" rel="noopener noreferrer">Instagram</a> }
     @if (linkedinHref; as href) { <a [href]="href" target="_blank" rel="noopener noreferrer">LinkedIn</a> }
-    @if (lawyer.demo) { <p class="footer-note">Projeto de portfólio · Profissional e informações fictícias. Não oferece atendimento jurídico.</p> }
+    <div class="footer-note"><span>Portfólio Profissional - {{ lawyer.identity.name }}</span>@if (lawyer.demo) { <small class="fiction-note">Perfil fictício</small> }</div>
   </div>
 </footer>

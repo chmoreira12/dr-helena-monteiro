@@ -66,3 +66,6 @@ Identidade, retrato (incluindo alt e dimensões), contatos e SEO continuam no me
 
 ## Apresentação comercial do modelo
 O proprietário pediu conteúdo com aparência realista, sem avisos repetitivos de demonstração, e seu WhatsApp profissional ativo. Textos de formação são exemplos genéricos, sem atribuir instituições, registro OAB válido ou credenciais específicas. Aviso conciso de ficção permanece no rodapé; seção contato identifica o número como do responsável pelo site. `portfolioWhatsapp` é separado de `contact.whatsapp` (cliente real), ativo somente quando demo=true e com mensagem sobre o modelo. Em réplica para profissional real, limpar portfolioWhatsapp, preencher dados verificados de contato/registro e revisar SEO. Manter noindex na demonstração.
+
+### Refinamento editorial
+Sobre pode incluir `paragraphs` (array opcional de parágrafos), além de intro. Biografia fictícia mais elaborada, sem atribuir credenciais específicas, número de OAB ou resultados. No modo demo o número do proprietário fica apenas no href do botão WhatsApp do portfólio, com mensagem sobre o modelo. Rodapé exibe o título dinâmico Portfólio Profissional - nome, acompanhado de indicação curta de perfil fictício.

@@ -22,8 +22,10 @@ describe('Legal portfolio', () => {
   });
   it('identifies the fictional profile and activates only the owner portfolio contact', async () => {
     const { element } = await render();
-    expect(element.querySelector('.footer-note')?.textContent).toContain('fictícias');
-    expect(element.querySelector('.contact-note')?.textContent).toContain('não para atendimento jurídico');
+    expect(element.querySelector('.footer-note')?.textContent).toContain('Portfólio Profissional - ' + lawyer.identity.name);
+    expect(element.querySelector('.fiction-note')?.textContent).toContain('Perfil fictício');
+    expect(element.querySelector('#contato')?.textContent).not.toContain(lawyer.portfolioWhatsapp!);
+    expect(element.querySelector('#contato')?.textContent).toContain('WhatsApp do portfólio');
     const external = Array.from(element.querySelectorAll('a[href]')).map(anchor => anchor.getAttribute('href')!).filter(href => !href.startsWith('#'));
     expect(external.length).toBe(1);
     const url = new URL(external[0]);
@@ -33,6 +35,11 @@ describe('Legal portfolio', () => {
     expect(Object.values(lawyer.contact).every(value => value === null)).toBe(true);
     expect(lawyer.identity.registration).toBe('');
     expect(lawyer.demo).toBe(true);
+  });
+  it('renders the configured professional biography', async () => {
+    const { element } = await render();
+    const about = lawyer.sections.find(section => section.id === 'sobre')!;
+    expect(Array.from(element.querySelectorAll('#sobre .module-body p'), p => p.textContent?.trim())).toEqual(about.paragraphs);
   });
   it('renders all active sections in their configured order', async () => {
     const { element } = await render();

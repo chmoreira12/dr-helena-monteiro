@@ -60,3 +60,6 @@ Acrescentar entradas com data, etapa, SHA real, alterações, validação efetiv
 
 ## R02B — apresentação comercial e WhatsApp
 - Proprietário pediu aparência realista nas informações e autorizou usar seu WhatsApp profissional. Removidos aviso repetitivo no hero, registro demonstrativo e qualificadores de formação; exemplos genéricos preservados, sem criar OAB, instituições ou contatos fictícios ativos. Identificação de ficção no rodapé e destinação do contato no bloco Contato. `portfolioWhatsapp` usa número profissional já informado pelo proprietário; separado dos contatos de advogada. Link wa.me com mensagem pré-preenchida sobre o modelo; noindex preservado, demo=true. Atualizado teste de segurança dos links. Sem deploy, sem dependências novas, validação local pendente.
+
+## R02B — revisão de conteúdo
+- Sobre ampliado para apresentar trajetória simulada, consultoria e atuação judicial/extrajudicial, áreas, escuta e acompanhamento; dados centralizados em sections[].paragraphs. Removidos número por extenso e frase longa do contato. Botão WhatsApp do portfólio conserva o link existente e mensagem sobre o site. Rodapé atualizado para Portfólio Profissional - nome, com identificação breve separada de perfil fictício. Ajuste responsivo do Sobre para texto longo e teste adicional de renderização. Sem dependências novas ou publicação; validação local pendente.
