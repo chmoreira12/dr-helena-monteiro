@@ -33,3 +33,6 @@ Animações discretas CSS, sem parallax ou brilho excessivo; respeitar prefers-r
 
 ## Implementação R02
 Retrato extraído diretamente da área fotográfica do mockup, sem texto ou controles, convertido em WebP (649 × 357); arquivo final esperado em public/images/helena-hero.webp. Upload confirmado (commit e0e48c9, blob 8bf9d9152d08ba06547e4e173d12124ab4020acb). Gradientes e posicionamento são CSS responsivo, não parte da imagem do site inteiro. Fontes iniciais Georgia/system-ui; detalhe decorativo de balança em SVG local substitui a estátua da referência. Nenhuma dependência nova. Aceite visual pendente.
+
+## Refinamento do retrato R02
+O recorte anterior foi rejeitado pelo proprietário. Novo retrato fictício vertical (1122×1402), preparado para substituir public/images/helena-hero.webp; upload pendente. CSS ajustado no commit 270ce1f para proporção, degradê e responsividade. Aceite visual depende do teste após substituir a imagem.
