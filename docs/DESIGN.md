@@ -43,3 +43,6 @@ O proprietário pediu refazer o visual com mesma estrutura, menos informação, 
 - Navbar reduzida, links com sublinhado animado. Conteúdo em superfície marfim quase branca, espaços generosos, cards brancos com cantos arredondados e sombra discreta. Áreas de atuação primeiro; sobre compacto; trajetória em cards; contato escuro destacado; princípios preservados mas desativados por padrão.
 - Cards elevam 8px no hover, ícone ganha escala discreta, borda e sombra respondem. Conteúdo complementar via details/summary nativo, acessível por toque/teclado. Movimento reduzido respeitado. Não depender de hover para revelar informações essenciais.
 - Uma estrutura JSON ordenada controla módulos e menu. Adicionar/remover/ordenar/ativar módulos e cards sem editar HTML. Sem novas dependências, sem mudanças no retrato ou lockfile.
+
+## R02B — ajuste de contraste
+Feedback: excesso de branco após hero e cards camuflados. Mantida composição modular; fundo areia/marfim (#eae2d5, #e5dac9), cards marfim claro (#fffcf7), borda quente (#cdbda6), acento dourado superior, sombras mais definidas em repouso e hover. Sobre recebe painel azul-marinho (#162535 a #0d1723) para ritmo visual, com texto claro. Contato continua escuro. Tokens centralizados em styles.scss. Aceite visual pendente.
