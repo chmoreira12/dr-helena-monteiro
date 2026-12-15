@@ -1,0 +1,48 @@
+# Produto e arquitetura
+
+## Escopo
+Um site institucional de página única para advogados, começando pela Dra. Helena Monteiro. O dono quer vender versões personalizadas em repositórios separados, com domínio próprio e manutenção remota, sem reprogramar cada site. Meta operacional de replicar em menos de uma hora após receber conteúdo e ativos aprovados (meta, não garantia).
+
+V1 inclui navbar, hero, sobre, áreas de atuação, diferenciais, trajetória/formação, contato e footer. Sem blog, painel, formulário de envio, mapa obrigatório, backend ou banco. Artigos e expansão ficam para depois. PT-BR. Sem métricas ou claims fictícios publicados como reais.
+
+## Personagem e conteúdo-base
+- Dra. Helena Monteiro — Advocacia e Consultoria Jurídica; monograma HM. Belo Horizonte/MG, localização ilustrativa.
+- OAB: "Registro demonstrativo" (o mockup mostra OAB/MG 000.000, que não deve ser tratado como número válido).
+- Hero: "Advocacia especializada"; nome destacado; "Atuação jurídica com ética, técnica e atendimento humanizado."
+- Sobre: "Compromisso com a sua segurança jurídica"; texto sobre atuação civil, familiar e empresarial, escuta atenta, responsabilidade e clareza.
+- Áreas: Direito de Família (questões familiares); Direito Civil (direitos, obrigações e responsabilidade civil); Direito Contratual (elaboração e análise de contratos); Direito Empresarial (assessoria e prevenção de riscos).
+- Diferenciais editoriais: atendimento personalizado; atuação técnica; comunicação clara; acompanhamento próximo. Não prometer resultados ou superioridade.
+- Trajetória: graduação, pós-graduação, cursos/atualizações, experiência consultiva e contenciosa ilustrativas. Não atribuir títulos reais à personagem; instituições do mockup são exemplos, não credenciais.
+- Contato: seção informativa; WhatsApp, e-mail, telefone, endereço e redes somente ativados após dados reais autorizados. Para demo, rótulo "Demonstração — sem atendimento jurídico", nenhuma ação externa para contatos inventados. Botões podem abrir aviso local claro; não simular envio.
+
+## Arquitetura planejada
+```text
+public/
+  images/                    # hero, retrato, imagens de apoio, logotipo
+src/
+  app/
+    components/              # dividir apenas seções que ganham legibilidade/reuso
+    data/
+      lawyer.json             # fonte de conteúdo do cliente
+    app.ts
+    app.html
+    app.scss
+  styles.scss                # tokens, reset, tipografia e estilos compartilhados
+  index.html                 # metadados e favicon
+docs/                        # documentação e referência, não assets publicados
+wrangler.jsonc               # somente após validar build e escolher Worker
+package.json
+package-lock.json
+AGENTS.md
+README.md
+```
+Possíveis componentes: navbar, hero, about, practice-areas, contact, footer; diferenciais e trajetória podem ficar em componente simples ou na composição. Não criar camadas sem necessidade.
+
+JSON tipado deve conter modo demo, identidade, nome, título, registro, cidade, hero, sobre, áreas, diferenciais, formação, contatos, imagens e metadados. Dados opcionais vazios ocultam links/seções aplicáveis. Tokens CSS concentram cores, famílias, espaçamento e largura; evitar alterar dezenas de arquivos para trocar cliente. Imagens com nomes padronizados e caminhos relativos. Testar personalização trocando dados, logo e tokens sem alterar componentes.
+
+## Critérios de aceite
+- Visual próximo do mockup no desktop; mobile adaptado, sem cortes de rosto, texto legível ou rolagem horizontal.
+- Todas as seções acessíveis pelo menu; botões honestos, demo sinalizada; nenhuma credencial inventada apresentada como real.
+- Build estático reproduzível e testes essenciais de dados, navegação e modo demo.
+- Conteúdo editável centralizado, passos de replicação documentados.
+- Sem publicação antes de aceite visual e autorização.
