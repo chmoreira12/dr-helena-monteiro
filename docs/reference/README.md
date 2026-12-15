@@ -6,7 +6,7 @@ Arquivo esperado: `mockup-aprovado.png`.
 - Dimensões: 1199 × 1312 px.
 - Tamanho: 1813283 bytes.
 - SHA-256: `ae414b40942074bab0fdfaef3cefea307596308b4a103cd110ccedf097bebd35`.
-- Status: upload binário pendente. Inserir original sem alteração neste diretório. Não substituir por screenshot similar, link externo temporário ou imagem de outra pessoa.
+- Status: upload concluído pelo proprietário; tamanho de 1813283 bytes e Git blob SHA 6b8f1bd3dc5c7bbe0a7fce5cff2e458b988e380c conferidos, idênticos ao arquivo original. Commit de upload 7c6ccbbb6cabb75719cad21f20ab85ed310bea69. Não substituir por screenshot similar, link externo temporário ou imagem de outra pessoa.
 
 Quando o arquivo estiver presente, visualizar:
 

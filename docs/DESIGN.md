@@ -1,6 +1,6 @@
 # Direção visual aprovada
 
-Referência: [mockup aprovado](reference/mockup-aprovado.png) (upload pendente, confira reference/README.md). O proprietário aprovou a imagem em conversa de 14/12/2026. A composição deve ser reproduzida como site responsivo com elementos HTML/CSS reais, não como screenshot clicável. A foto final será um asset isolado autorizado/gerado; não usar a página inteira como retrato.
+Referência: [mockup aprovado](reference/mockup-aprovado.png) (original verificado, confira reference/README.md). O proprietário aprovou a imagem em conversa de 14/12/2026. A composição deve ser reproduzida como site responsivo com elementos HTML/CSS reais, não como screenshot clicável. A foto final será um asset isolado autorizado/gerado; não usar a página inteira como retrato.
 
 ## Paleta inicial
 | Token | Cor | Uso |
