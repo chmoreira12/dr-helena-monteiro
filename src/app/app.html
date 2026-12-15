@@ -29,7 +29,7 @@
   <section id="inicio" class="hero" aria-labelledby="hero-title">
     <div class="hero-media" [class.has-image]="lawyer.images.hero && !heroUnavailable()">
       @if (lawyer.images.hero && !heroUnavailable()) {
-        <img [src]="lawyer.images.hero" alt="Retrato profissional ilustrativo de Helena Monteiro em um escritório" width="649" height="357" fetchpriority="high" (error)="heroUnavailable.set(true)">
+        <img [src]="lawyer.images.hero" alt="Retrato profissional ilustrativo de Helena Monteiro em um escritório" width="1122" height="1402" fetchpriority="high" (error)="heroUnavailable.set(true)">
       }
     </div>
     <div class="container hero-inner">

@@ -47,10 +47,10 @@ img { display: block; max-width: 100%; }
 .button-ink { border-color: #19232d88; color: var(--ink); }
 .button-ink:hover { background: #19232d0e; }
 .menu-toggle { display: none; color: var(--gold-light); background: transparent; border: 1px solid #c49a5780; border-radius: 6px; padding: 10px; cursor: pointer; }
-.hero { position: relative; isolation: isolate; min-height: clamp(500px, 43vw, 650px); display: grid; align-items: center; overflow: hidden; background: radial-gradient(ellipse at 12% 60%, #25313d, var(--navy-deep) 65%); }
-.hero-media { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 72%; background: radial-gradient(ellipse at 75% 30%, #5e493b, var(--navy-deep) 75%); }
-.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 44% 0%; }
-.hero-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--navy-deep) 0%, #0b111bf2 8%, #0b111b99 19%, transparent 43%), linear-gradient(0deg, #0b111b55, transparent 30%); }
+.hero { position: relative; isolation: isolate; min-height: clamp(540px, 44vw, 690px); display: grid; align-items: center; overflow: hidden; background: radial-gradient(ellipse at 12% 60%, #25313d, var(--navy-deep) 65%); }
+.hero-media { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 58%; background: var(--navy-deep); }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 5%; }
+.hero-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--navy-deep) 0%, #0b111bd9 9%, #0b111b66 22%, transparent 39%), linear-gradient(0deg, #0b111b55, transparent 30%); }
 .hero-inner { padding-block: 72px; }
 .hero-copy { max-width: 550px; }
 .eyebrow { font-size: .73rem; letter-spacing: .22em; font-weight: 600; text-transform: uppercase; color: var(--gold-light); }
@@ -121,8 +121,8 @@ img { display: block; max-width: 100%; }
   .main-navigation > a { padding: 12px 0; }
   .main-navigation .header-contact { margin-top: 10px; }
   .hero { min-height: 500px; }
-  .hero-media { width: 78%; }
-  .hero-media::after { background: linear-gradient(90deg, var(--navy-deep), #0b111bd9 18%, #0b111b55 42%, transparent 70%); }
+  .hero-media { width: 60%; }
+  .hero-media::after { background: linear-gradient(90deg, var(--navy-deep), #0b111bb3 12%, #0b111b44 25%, transparent 45%); }
   .hero-copy { max-width: 400px; }
   .practice-grid, .career-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .career-item { padding: 16px; }
@@ -133,6 +133,14 @@ img { display: block; max-width: 100%; }
   .footer-inner { justify-content: center; }
   .footer-inner nav { flex-wrap: wrap; justify-content: center; }
 }
+@media (min-width: 621px) and (max-width: 760px) {
+  .hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; background: var(--navy-deep); }
+  .hero-media { width: 100%; position: relative; inset: auto; height: 450px; z-index: 0; }
+  .hero-media img { object-position: 50% 3%; }
+  .hero-media::after { background: linear-gradient(0deg, var(--navy-deep), transparent 36%); }
+  .hero-inner { position: relative; z-index: 1; margin-top: -24px; padding-block: 0 48px; }
+  .hero-copy { max-width: 100%; }
+}
 @media (max-width: 620px) {
   html { scroll-padding-top: 72px; }
   .container { width: calc(100% - 40px); }
@@ -141,8 +149,8 @@ img { display: block; max-width: 100%; }
   .brand-text strong { font-size: .83rem; }
   .brand-text small { font-size: .5rem; }
   .hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; background: var(--navy-deep); }
-  .hero-media { width: 100%; position: relative; inset: auto; height: clamp(245px, 75vw, 380px); z-index: 0; }
-  .hero-media img { object-position: 42% 0; }
+  .hero-media { width: 100%; position: relative; inset: auto; height: clamp(300px, 95vw, 430px); z-index: 0; }
+  .hero-media img { object-position: 50% 3%; }
   .hero-media::after { background: linear-gradient(0deg, var(--navy-deep), transparent 36%); }
   .hero-inner { position: relative; z-index: 1; margin-top: -24px; padding-block: 0 43px; }
   .hero-copy { max-width: none; }
