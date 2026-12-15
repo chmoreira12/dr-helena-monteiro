@@ -9,7 +9,7 @@ Objetivo: produto comercial reutilizável. Prioridade: rapidez com qualidade vis
 | --- | --- | --- |
 | R00 | Documentação, referência e decisões | Concluído — documentação e PNG original verificado |
 | R01 | Bootstrap Angular, lockfile real, scripts, base JSON e tokens | Renderização confirmada; avanço autorizado, log validate não recebido |
-| R02 | Site completo fiel ao mockup, retrato e ativos, mobile | Implementado — troca do retrato pendente; validação local pendente |
+| R02 | Site completo fiel ao mockup, retrato e ativos, mobile | Implementado — novo retrato integrado; validação local pendente |
 | R03 | Testes, SEO demo, revisão visual e validação integrada | Pendente |
 | R04 | Cloudflare, homologação, CI/CD e demo pública autorizada | Pendente |
 | R05 | Procedimento de replicação validado | Pendente |
@@ -19,7 +19,7 @@ Objetivo: produto comercial reutilizável. Prioridade: rapidez com qualidade vis
 - Repositório criado com README; commit inicial 1daed7a846cf4bdc2633a0d067a4cb5d38540818. Visibilidade consultada: pública, push autorizado.
 - R00: nenhum código Angular, teste, deploy, domínio ou CI criado nessa etapa. R01 implementado conforme registro abaixo.
 - PNG original em docs/reference/mockup-aprovado.png; upload confirmado no commit 7c6ccbbb6cabb75719cad21f20ab85ed310bea69. Git blob SHA 6b8f1bd3dc5c7bbe0a7fce5cff2e458b988e380c e tamanho 1813283 bytes idênticos ao arquivo original.
-- Próximo: substituir public/images/helena-hero.webp pelo novo retrato aprovado para teste, sincronizar main e executar npm run validate; avaliar desktop/mobile.
+- Próximo: sincronizar main, executar npm run validate e avaliar novo retrato em desktop/mobile.
 
 ## Registro futuro
 Acrescentar entradas com data, etapa, SHA real, alterações, validação efetivamente executada, limitações e próximo passo. Não reescrever história; atualizar tabela.
@@ -45,3 +45,6 @@ Acrescentar entradas com data, etapa, SHA real, alterações, validação efetiv
 - Proprietário rejeitou o recorte original por qualidade/enquadramento e autorizou experimentar novo retrato gerado de personagem fictícia, vertical, em escritório jurídico.
 - Commit `270ce1f790ed251c673af16f310352410f683d32`: largura desktop da área de foto 58%, object-position ajustado, altura do hero ampliada, degradê lateral mais suave e empilhamento até 760px; dimensões HTML adequadas ao novo arquivo. Sem dependências novas.
 - Novo WebP preparado localmente a partir do PNG gerado, 1122×1402, 88032 bytes, SHA-256 `8a6f98ea9e69abb2cd0f67261d604ce98ab1dc6bcc850521f8c584b9ebbe17f4`, blob Git esperado `2306685e7654787054bba487e27bcc503cceee39`. Substituir o mesmo caminho public/images/helena-hero.webp via upload manual. O arquivo antigo permanece no GitHub até essa substituição. Validação visual e testes/build pendentes; não há deploy.
+
+## R02 — substituição do retrato confirmada
+- Upload do proprietário no commit `d2834092bb4a066fca4b2b7546e2e9b5f68bdd19` chegou como public/images/helena-hero (1).webp. Blob Git `2306685e7654787054bba487e27bcc503cceee39`, 88032 bytes, idêntico ao novo retrato esperado. Normalizado no mesmo caminho usado pelo JSON (public/images/helena-hero.webp), removendo o duplicado (1); imagem antiga preservada no histórico. Testes/build e aceite visual pendentes.
