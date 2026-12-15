@@ -9,7 +9,7 @@ Objetivo: produto comercial reutilizável. Prioridade: rapidez com qualidade vis
 | --- | --- | --- |
 | R00 | Documentação, referência e decisões | Concluído — documentação e PNG original verificado |
 | R01 | Bootstrap Angular, lockfile real, scripts, base JSON e tokens | Renderização confirmada; avanço autorizado, log validate não recebido |
-| R02 | Site completo fiel ao mockup, retrato e ativos, mobile | Implementado — retrato isolado e validação local pendentes |
+| R02 | Site completo fiel ao mockup, retrato e ativos, mobile | Implementado — retrato verificado; validação local pendente |
 | R03 | Testes, SEO demo, revisão visual e validação integrada | Pendente |
 | R04 | Cloudflare, homologação, CI/CD e demo pública autorizada | Pendente |
 | R05 | Procedimento de replicação validado | Pendente |
@@ -19,7 +19,7 @@ Objetivo: produto comercial reutilizável. Prioridade: rapidez com qualidade vis
 - Repositório criado com README; commit inicial 1daed7a846cf4bdc2633a0d067a4cb5d38540818. Visibilidade consultada: pública, push autorizado.
 - R00: nenhum código Angular, teste, deploy, domínio ou CI criado nessa etapa. R01 implementado conforme registro abaixo.
 - PNG original em docs/reference/mockup-aprovado.png; upload confirmado no commit 7c6ccbbb6cabb75719cad21f20ab85ed310bea69. Git blob SHA 6b8f1bd3dc5c7bbe0a7fce5cff2e458b988e380c e tamanho 1813283 bytes idênticos ao arquivo original.
-- Próximo: inserir public/images/helena-hero.webp (arquivo recortado do mockup original), sincronizar main e executar npm run validate; avaliar desktop/mobile e ajustar em R03.
+- Próximo: sincronizar main, executar npm run validate e npm start; avaliar desktop/mobile e ajustar em R03.
 
 ## Registro futuro
 Acrescentar entradas com data, etapa, SHA real, alterações, validação efetivamente executada, limitações e próximo passo. Não reescrever história; atualizar tabela.
@@ -37,3 +37,6 @@ Acrescentar entradas com data, etapa, SHA real, alterações, validação efetiv
 - Conteúdo em lawyer.json e estilos/tokens em src/styles.scss; ícones originais em public/images/icons.svg. Mantida estrutura de um componente raiz, evitando camadas cerimoniais. CTA demo aponta à seção de contato; canais externos somente quando demo=false e dados válidos. Substituído o detalhe de estátua por balança SVG discreta; tipografia Georgia/system-ui nesta versão sem fonte externa.
 - Retrato isolado extraído do PNG aprovado, região x550–1199/y45–402, WebP 649×357, 31748 bytes, SHA-256 6d29f8c4e7da5075b340a1ebb29eadfabdfe4e67d96acbb28f1d9d29adc5d044; blob Git esperado 8bf9d9152d08ba06547e4e173d12124ab4020acb. Arquivo gerado localmente, upload manual pendente em public/images/helena-hero.webp. JSON aponta ao asset; fallback visual caso indisponível. Não copiar o mockup completo para public.
 - Revisão estática verificou destinos de âncoras, IDs de símbolos SVG e configuração de dados. Testes, build e conferência visual deste commit ainda não executados. Próximo: upload do WebP, npm run validate e npm start; conferir fidelidade/ajustar antes da publicação.
+
+## R02 — upload do retrato confirmado
+- Commit `e0e48c9d19d0cc9f613ce3e9292837c97b663dfa`: public/images/helena-hero.webp, 31748 bytes, blob Git `8bf9d9152d08ba06547e4e173d12124ab4020acb` igual ao esperado. Asset presente no caminho usado pelo JSON. Testes/build e aceite visual continuam pendentes; sem deploy.
