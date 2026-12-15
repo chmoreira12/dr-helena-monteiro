@@ -1,6 +1,6 @@
-# Direção visual aprovada
+# Design — direção vigente e histórico
 
-Referência: [mockup aprovado](reference/mockup-aprovado.png) (original verificado, confira reference/README.md). O proprietário aprovou a imagem em conversa de 14/12/2026. A composição deve ser reproduzida como site responsivo com elementos HTML/CSS reais, não como screenshot clicável. A foto final será um asset isolado autorizado/gerado; não usar a página inteira como retrato.
+Referência histórica (primeira versão, substituída pelo redesign a pedido do proprietário): [mockup aprovado](reference/mockup-aprovado.png) (original verificado, confira reference/README.md). O proprietário aprovou a imagem em conversa de 14/12/2026. A composição deve ser reproduzida como site responsivo com elementos HTML/CSS reais, não como screenshot clicável. A foto final será um asset isolado autorizado/gerado; não usar a página inteira como retrato.
 
 ## Paleta inicial
 | Token | Cor | Uso |
@@ -36,3 +36,10 @@ Retrato extraído diretamente da área fotográfica do mockup, sem texto ou cont
 
 ## Refinamento do retrato R02
 O recorte anterior foi rejeitado pelo proprietário. Novo retrato fictício vertical (1122×1402), integrado em public/images/helena-hero.webp; upload conferido pelo blob 2306685e7654787054bba487e27bcc503cceee39. CSS ajustado no commit 270ce1f para proporção, degradê e responsividade. Aceite visual depende do teste com a imagem substituída.
+
+## R02B — redesign clean e interativo (direção vigente)
+O proprietário pediu refazer o visual com mesma estrutura, menos informação, mais interatividade, módulos removíveis/adicionáveis e cards com elevação. Esta seção prevalece sobre a composição original acima; a nova implementação ainda aguarda aceite visual.
+- Hero escuro contínuo, retrato vertical existente, máscara de transparência horizontal com início totalmente transparente sobre fundo de cor uniforme para eliminar a emenda esquerda; em mobile foto acima do texto e fade inferior. Nome grande serifado, frase curta, metadados discretos, CTAs somente para destinos disponíveis.
+- Navbar reduzida, links com sublinhado animado. Conteúdo em superfície marfim quase branca, espaços generosos, cards brancos com cantos arredondados e sombra discreta. Áreas de atuação primeiro; sobre compacto; trajetória em cards; contato escuro destacado; princípios preservados mas desativados por padrão.
+- Cards elevam 8px no hover, ícone ganha escala discreta, borda e sombra respondem. Conteúdo complementar via details/summary nativo, acessível por toque/teclado. Movimento reduzido respeitado. Não depender de hover para revelar informações essenciais.
+- Uma estrutura JSON ordenada controla módulos e menu. Adicionar/remover/ordenar/ativar módulos e cards sem editar HTML. Sem novas dependências, sem mudanças no retrato ou lockfile.

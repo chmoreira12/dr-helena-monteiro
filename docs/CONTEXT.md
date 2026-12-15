@@ -9,7 +9,7 @@ Objetivo: produto comercial reutilizável. Prioridade: rapidez com qualidade vis
 | --- | --- | --- |
 | R00 | Documentação, referência e decisões | Concluído — documentação e PNG original verificado |
 | R01 | Bootstrap Angular, lockfile real, scripts, base JSON e tokens | Renderização confirmada; avanço autorizado, log validate não recebido |
-| R02 | Site completo fiel ao mockup, retrato e ativos, mobile | Implementado — novo retrato integrado; validação local pendente |
+| R02 | Site completo fiel ao mockup, retrato e ativos, mobile | Redesign R02B implementado — validação visual e integrada pendente |
 | R03 | Testes, SEO demo, revisão visual e validação integrada | Pendente |
 | R04 | Cloudflare, homologação, CI/CD e demo pública autorizada | Pendente |
 | R05 | Procedimento de replicação validado | Pendente |
@@ -19,7 +19,7 @@ Objetivo: produto comercial reutilizável. Prioridade: rapidez com qualidade vis
 - Repositório criado com README; commit inicial 1daed7a846cf4bdc2633a0d067a4cb5d38540818. Visibilidade consultada: pública, push autorizado.
 - R00: nenhum código Angular, teste, deploy, domínio ou CI criado nessa etapa. R01 implementado conforme registro abaixo.
 - PNG original em docs/reference/mockup-aprovado.png; upload confirmado no commit 7c6ccbbb6cabb75719cad21f20ab85ed310bea69. Git blob SHA 6b8f1bd3dc5c7bbe0a7fce5cff2e458b988e380c e tamanho 1813283 bytes idênticos ao arquivo original.
-- Próximo: sincronizar main, executar npm run validate e avaliar novo retrato em desktop/mobile.
+- Próximo: sincronizar main, executar npm run validate e avaliar redesign em desktop/mobile.
 
 ## Registro futuro
 Acrescentar entradas com data, etapa, SHA real, alterações, validação efetivamente executada, limitações e próximo passo. Não reescrever história; atualizar tabela.
@@ -48,3 +48,9 @@ Acrescentar entradas com data, etapa, SHA real, alterações, validação efetiv
 
 ## R02 — substituição do retrato confirmada
 - Upload do proprietário no commit `d2834092bb4a066fca4b2b7546e2e9b5f68bdd19` chegou como public/images/helena-hero (1).webp. Blob Git `2306685e7654787054bba487e27bcc503cceee39`, 88032 bytes, idêntico ao novo retrato esperado. Normalizado no mesmo caminho usado pelo JSON (public/images/helena-hero.webp), removendo o duplicado (1); imagem antiga preservada no histórico. Testes/build e aceite visual pendentes.
+
+## R02B — redesign clean e modular
+- Pedido do proprietário: remover linha esquerda da foto, refazer visual mais moderno, clean e interativo, reduzir informações, permitir acrescentar/remover abas e usar cards com elevação.
+- Commit `94a234b1e14cba8e48ed35bc99a3474d04a4e702`: substituiu composição anterior por hero contínuo com CSS mask-image, superfície clara, cards de elevação e details/summary; modelo sections no JSON e função visibleSections para menu/rodapé/módulos/destinos. Princípios desativados por padrão, conteúdo preservado. Áreas de atuação aparecem primeiro, sobre e formação compactos, contato final. Foto existente preservada; alt e dimensões configuráveis.
+- Seções habilitadas: atuacao, sobre, trajetoria, contato. Módulo diferenciais desabilitado. Nova seção kind cards pode ser adicionada sem alterar HTML; ver PROJECT.md. Dez testes previstos incluindo filtro, ordem, módulo novo, detalhes, navegação e fallback da imagem.
+- Revisão estática: IDs de ícones conferidos, máscara presente, sem novas dependências. Não executamos npm/test/build nem inspeção visual independente desta revisão. Não declarar que a emenda foi eliminada visualmente até conferir navegador. Sem deploy. Próximo: git pull --ff-only origin main, npm run validate, npm start; proprietário avalia captura.

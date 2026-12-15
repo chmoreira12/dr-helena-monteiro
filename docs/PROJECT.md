@@ -3,7 +3,7 @@
 ## Escopo
 Um site institucional de página única para advogados, começando pela Dra. Helena Monteiro. O dono quer vender versões personalizadas em repositórios separados, com domínio próprio e manutenção remota, sem reprogramar cada site. Meta operacional de replicar em menos de uma hora após receber conteúdo e ativos aprovados (meta, não garantia).
 
-V1 inclui navbar, hero, sobre, áreas de atuação, diferenciais, trajetória/formação, contato e footer. Sem blog, painel, formulário de envio, mapa obrigatório, backend ou banco. Artigos e expansão ficam para depois. PT-BR. Sem métricas ou claims fictícios publicados como reais.
+V1 inclui navbar, hero, módulos configuráveis de áreas de atuação, sobre, trajetória/formação, princípios opcionais e contato, além do footer. Sem blog, painel, formulário de envio, mapa obrigatório, backend ou banco. Artigos e expansão ficam para depois. PT-BR. Sem métricas ou claims fictícios publicados como reais.
 
 ## Personagem e conteúdo-base
 - Dra. Helena Monteiro — Advocacia e Consultoria Jurídica; monograma HM. Belo Horizonte/MG, localização ilustrativa.
@@ -41,8 +41,25 @@ Possíveis componentes: navbar, hero, about, practice-areas, contact, footer; di
 JSON tipado deve conter modo demo, identidade, nome, título, registro, cidade, hero, sobre, áreas, diferenciais, formação, contatos, imagens e metadados. Dados opcionais vazios ocultam links/seções aplicáveis. Tokens CSS concentram cores, famílias, espaçamento e largura; evitar alterar dezenas de arquivos para trocar cliente. Imagens com nomes padronizados e caminhos relativos. Testar personalização trocando dados, logo e tokens sem alterar componentes.
 
 ## Critérios de aceite
-- Visual próximo do mockup no desktop; mobile adaptado, sem cortes de rosto, texto legível ou rolagem horizontal.
+- Visual clean e interativo conforme redesign R02B descrito em DESIGN.md; mobile adaptado, sem cortes de rosto, texto legível ou rolagem horizontal.
 - Todas as seções acessíveis pelo menu; botões honestos, demo sinalizada; nenhuma credencial inventada apresentada como real.
 - Build estático reproduzível e testes essenciais de dados, navegação e modo demo.
 - Conteúdo editável centralizado, passos de replicação documentados.
 - Sem publicação antes de aceite visual e autorização.
+
+## Configuração modular (R02B)
+Arquivo src/app/data/lawyer.json: array sections em ordem de exibição. Cada entrada contém id único (slug), label (menu), title, intro, kind (cards, about ou contact), enabled e items. A mesma lista filtrada gera navegação, rodapé, módulos e destinos do hero. Use enabled: false para esconder um módulo, reordene a lista para mover, ou acrescente módulo kind: "cards" com itens para novas informações. Cada item contém title, description, icon (ID existente em public/images/icons.svg), detail opcional e enabled opcional. Módulos de cards vazios são ocultados; ids inválidos ou duplicados são descartados. Manter tipos existentes para novas seções genéricas; novos tipos visuais exigem implementação.
+```json
+{
+  "id": "publicacoes",
+  "label": "Publicações",
+  "title": "Publicações",
+  "intro": "Conteúdo informativo",
+  "kind": "cards",
+  "enabled": true,
+  "items": [
+    { "title": "Título", "description": "Resumo", "icon": "book", "detail": "Texto complementar", "enabled": true }
+  ]
+}
+```
+Identidade, retrato (incluindo alt e dimensões), contatos e SEO continuam no mesmo JSON. Demo mantém contatos inativos. Princípios estão desativados por padrão para reduzir informação sem excluir o conteúdo. Revisar metadados estáticos ao replicar para cliente.
