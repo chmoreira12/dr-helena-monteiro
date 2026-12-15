@@ -9,71 +9,128 @@
   },
   "hero": {
     "eyebrow": "Advocacia e consultoria jurídica",
-    "description": "Atuação jurídica com ética, técnica e atendimento humanizado."
+    "description": "Ética, técnica e cuidado em cada decisão."
   },
-  "about": {
-    "title": "Compromisso com a sua segurança jurídica",
-    "paragraphs": [
-      "Atuação nas áreas civil, familiar, contratual e empresarial, com atenção às particularidades de cada questão.",
-      "Uma abordagem baseada na escuta atenta, na responsabilidade e na clareza das informações."
-    ]
-  },
-  "practiceAreas": [
+  "sections": [
     {
-      "title": "Direito de Família",
-      "description": "Orientação em questões familiares, com atenção às particularidades de cada situação.",
-      "icon": "family"
+      "id": "atuacao",
+      "label": "Áreas de atuação",
+      "title": "Atuação jurídica",
+      "intro": "Conheça as áreas de atuação profissional.",
+      "kind": "cards",
+      "enabled": true,
+      "items": [
+        {
+          "title": "Direito de Família",
+          "icon": "family",
+          "description": "Relações e questões familiares.",
+          "detail": "Questões relacionadas a divórcio, guarda, convivência familiar e alimentos."
+        },
+        {
+          "title": "Direito Civil",
+          "icon": "civil",
+          "description": "Direitos e relações patrimoniais.",
+          "detail": "Orientação sobre obrigações, relações patrimoniais e responsabilidade civil."
+        },
+        {
+          "title": "Direito Contratual",
+          "icon": "contract",
+          "description": "Elaboração e revisão de contratos.",
+          "detail": "Análise de cláusulas, elaboração e revisão de instrumentos contratuais."
+        },
+        {
+          "title": "Direito Empresarial",
+          "icon": "business",
+          "description": "Orientação jurídica para empresas.",
+          "detail": "Orientação jurídica nas relações empresariais e na organização de negócios."
+        }
+      ]
     },
     {
-      "title": "Direito Civil",
-      "description": "Direitos, obrigações, responsabilidade civil e questões patrimoniais.",
-      "icon": "civil"
+      "id": "sobre",
+      "label": "Sobre mim",
+      "title": "Uma advocacia próxima e responsável.",
+      "intro": "Atuação jurídica com escuta atenta, clareza e respeito às particularidades de cada questão.",
+      "kind": "about",
+      "enabled": true,
+      "items": []
     },
     {
-      "title": "Direito Contratual",
-      "description": "Elaboração, análise e gestão de contratos, com clareza e responsabilidade.",
-      "icon": "contract"
+      "id": "trajetoria",
+      "label": "Trajetória",
+      "title": "Formação e trajetória",
+      "intro": "Perfil profissional ilustrativo.",
+      "kind": "cards",
+      "enabled": true,
+      "items": [
+        {
+          "title": "Graduação",
+          "description": "Formação em Direito — ilustrativa.",
+          "icon": "graduation",
+          "detail": ""
+        },
+        {
+          "title": "Pós-graduação",
+          "description": "Aperfeiçoamento jurídico — ilustrativo.",
+          "icon": "layers",
+          "detail": ""
+        },
+        {
+          "title": "Cursos e atualização",
+          "description": "Educação continuada — ilustrativa.",
+          "icon": "book",
+          "detail": ""
+        },
+        {
+          "title": "Experiência",
+          "description": "Atuação consultiva e contenciosa — ilustrativa.",
+          "icon": "briefcase",
+          "detail": ""
+        }
+      ]
     },
     {
-      "title": "Direito Empresarial",
-      "description": "Assessoria jurídica a empresas e prevenção de riscos.",
-      "icon": "business"
-    }
-  ],
-  "values": [
-    {
-      "title": "Atendimento personalizado",
-      "description": "Atenção às particularidades de cada questão."
+      "id": "diferenciais",
+      "label": "Princípios",
+      "title": "Princípios de atuação",
+      "intro": "",
+      "kind": "cards",
+      "enabled": false,
+      "items": [
+        {
+          "title": "Atendimento personalizado",
+          "description": "Atenção às particularidades de cada questão.",
+          "icon": "person",
+          "detail": ""
+        },
+        {
+          "title": "Atuação técnica",
+          "description": "Análise cuidadosa das questões jurídicas.",
+          "icon": "scale",
+          "detail": ""
+        },
+        {
+          "title": "Comunicação clara",
+          "description": "Informações acessíveis e transparentes.",
+          "icon": "chat",
+          "detail": ""
+        },
+        {
+          "title": "Acompanhamento próximo",
+          "description": "Atenção ao andamento das demandas.",
+          "icon": "shield",
+          "detail": ""
+        }
+      ]
     },
     {
-      "title": "Atuação técnica",
-      "description": "Análise cuidadosa das questões jurídicas."
-    },
-    {
-      "title": "Comunicação clara",
-      "description": "Informações acessíveis e transparentes."
-    },
-    {
-      "title": "Acompanhamento próximo",
-      "description": "Atenção ao andamento das demandas."
-    }
-  ],
-  "career": [
-    {
-      "title": "Graduação",
-      "description": "Formação em Direito — ilustrativa."
-    },
-    {
-      "title": "Pós-graduação",
-      "description": "Aperfeiçoamento jurídico — ilustrativo."
-    },
-    {
-      "title": "Cursos e atualização",
-      "description": "Educação continuada — ilustrativa."
-    },
-    {
-      "title": "Experiência",
-      "description": "Atuação consultiva e contenciosa — ilustrativa."
+      "id": "contato",
+      "label": "Contato",
+      "title": "Vamos conversar?",
+      "intro": "Informações sobre atendimento e áreas de atuação.",
+      "kind": "contact",
+      "enabled": true,
+      "items": []
     }
   ],
   "contact": {
@@ -87,7 +144,10 @@
   "images": {
     "hero": "images/helena-hero.webp",
     "about": null,
-    "logo": null
+    "logo": null,
+    "heroAlt": "Retrato profissional de personagem fictícia em um escritório",
+    "heroWidth": 1122,
+    "heroHeight": 1402
   },
   "seo": {
     "title": "Dra. Helena Monteiro | Portfólio jurídico demonstrativo",

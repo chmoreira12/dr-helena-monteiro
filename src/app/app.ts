@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { lawyer } from './data/lawyer';
+import { lawyer, visibleSections } from './data/lawyer';
 
 @Component({
   selector: 'app-root',
@@ -12,16 +12,10 @@ export class App {
   protected readonly lawyer = lawyer;
   protected readonly menuOpen = signal(false);
   protected readonly heroUnavailable = signal(false);
-  protected readonly nav = [
-    { id: 'inicio', label: 'Início' },
-    { id: 'sobre', label: 'Sobre' },
-    { id: 'atuacao', label: 'Áreas de atuação' },
-    { id: 'trajetoria', label: 'Trajetória' },
-    { id: 'contato', label: 'Contato' },
-  ];
-  protected readonly valueIcons = ['person', 'scale', 'chat', 'shield'];
-  protected readonly careerIcons = ['graduation', 'layers', 'book', 'briefcase'];
-
+  protected readonly sections = visibleSections(lawyer.sections);
+  protected readonly nav = [{ id: 'inicio', label: 'Início' }, ...this.sections.map(({id, label}) => ({id, label}))];
+  protected readonly contactSection = this.sections.find(section => section.kind === 'contact');
+  protected readonly firstSection = this.sections.find(section => section.kind !== 'contact');
   protected readonly whatsappHref = this.contactLink('whatsapp');
   protected readonly phoneHref = this.contactLink('phone');
   protected readonly emailHref = this.contactLink('email');
@@ -39,7 +33,6 @@ export class App {
     if (!/^\d{10,15}$/.test(digits)) return null;
     return kind === 'whatsapp' ? 'https://wa.me/' + digits : 'tel:+' + digits;
   }
-
   private socialLink(value: string | null, domain: string): string | null {
     if (lawyer.demo || !value) return null;
     try {

@@ -2,11 +2,8 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="#inicio" (click)="closeMenu()" [attr.aria-label]="lawyer.identity.name + ' — início'">
-      @if (lawyer.images.logo) {
-        <img class="brand-logo" [src]="lawyer.images.logo" alt="" width="48" height="48">
-      } @else {
-        <span class="brand-monogram" aria-hidden="true">{{ lawyer.identity.monogram }}</span>
-      }
+      @if (lawyer.images.logo) { <img class="brand-logo" [src]="lawyer.images.logo" alt="" width="44" height="44"> }
+      @else { <span class="brand-monogram" aria-hidden="true">{{ lawyer.identity.monogram }}</span> }
       <span class="brand-text"><strong>{{ lawyer.identity.name }}</strong><small>{{ lawyer.identity.subtitle }}</small></span>
     </a>
     <button class="menu-toggle" type="button" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()" aria-controls="main-navigation" [attr.aria-label]="menuOpen() ? 'Fechar menu' : 'Abrir menu'">
@@ -16,148 +13,102 @@
       @for (link of nav; track link.id) {
         <a [href]="'#' + link.id" (click)="closeMenu()">{{ link.label }}</a>
       }
-      @if (whatsappHref; as href) {
-        <a class="button button-outline header-contact" [href]="href" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#whatsapp"></use></svg> Fale no WhatsApp</a>
-      } @else {
-        <a class="button button-outline header-contact" href="#contato" (click)="closeMenu()"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#chat"></use></svg> Contato</a>
-      }
     </nav>
   </div>
 </header>
-
 <main id="conteudo">
-  <section id="inicio" class="hero" aria-labelledby="hero-title">
-    <div class="hero-media" [class.has-image]="lawyer.images.hero && !heroUnavailable()">
-      @if (lawyer.images.hero && !heroUnavailable()) {
-        <img [src]="lawyer.images.hero" alt="Retrato profissional ilustrativo de Helena Monteiro em um escritório" width="1122" height="1402" fetchpriority="high" (error)="heroUnavailable.set(true)">
-      }
-    </div>
+  <section id="inicio" class="hero" [class.no-photo]="!lawyer.images.hero || heroUnavailable()" aria-labelledby="hero-title">
+    @if (lawyer.images.hero && !heroUnavailable()) {
+      <div class="hero-media">
+        <img [src]="lawyer.images.hero" [alt]="lawyer.images.heroAlt" [attr.width]="lawyer.images.heroWidth" [attr.height]="lawyer.images.heroHeight" fetchpriority="high" (error)="heroUnavailable.set(true)">
+      </div>
+    }
     <div class="container hero-inner">
       <div class="hero-copy">
         <p class="eyebrow">{{ lawyer.hero.eyebrow }}</p>
         <h1 id="hero-title">{{ lawyer.identity.name }}</h1>
-        <p class="registration">{{ lawyer.identity.registration }}</p>
-        <span class="gold-rule" aria-hidden="true"></span>
         <p class="hero-description">{{ lawyer.hero.description }}</p>
+        <div class="hero-meta"><span>{{ lawyer.identity.registration }}</span><span>{{ lawyer.identity.location }}</span></div>
         <div class="hero-actions">
-          @if (whatsappHref; as href) {
-            <a class="button button-gold" [href]="href" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#whatsapp"></use></svg> Fale no WhatsApp</a>
-          } @else {
-            <a class="button button-gold" href="#contato"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#chat"></use></svg> Contato demonstrativo</a>
+          @if (contactSection; as contact) {
+            @if (whatsappHref; as href) {
+              <a class="button button-gold" [href]="href" target="_blank" rel="noopener noreferrer">Contato <svg class="icon arrow" aria-hidden="true"><use href="images/icons.svg#chevron"></use></svg></a>
+            } @else {
+              <a class="button button-gold" [href]="'#' + contact.id">Contato <svg class="icon arrow" aria-hidden="true"><use href="images/icons.svg#chevron"></use></svg></a>
+            }
           }
-          <a class="button button-light" href="#atuacao">Conheça minha atuação <svg class="icon" aria-hidden="true"><use href="images/icons.svg#chevron"></use></svg></a>
+          @if (firstSection; as section) {
+            <a class="button button-outline" [href]="'#' + section.id">Conheça meu trabalho <svg class="icon" aria-hidden="true"><use href="images/icons.svg#chevron"></use></svg></a>
+          }
         </div>
-        @if (lawyer.demo) {
-          <p class="demo">Demonstração — personagem fictícia, sem atendimento jurídico.</p>
-        }
+        @if (lawyer.demo) { <p class="demo">Demonstração — personagem fictícia, sem atendimento jurídico.</p> }
       </div>
     </div>
   </section>
-
-  <section id="sobre" class="light-section about" aria-labelledby="about-title">
-    <div class="container editorial-grid">
-      <div class="section-heading">
-        <p class="eyebrow">Sobre mim</p>
-        <h2 id="about-title">{{ lawyer.about.title }}</h2>
-      </div>
-      <div class="editorial-copy">
-        @for (paragraph of lawyer.about.paragraphs; track $index) { <p>{{ paragraph }}</p> }
-      </div>
-      @if (lawyer.images.about; as image) {
-        <img class="about-art" [src]="image" alt="" loading="lazy">
-      } @else {
-        <svg class="about-art about-symbol" viewBox="0 0 100 100" aria-hidden="true"><use href="images/icons.svg#scale"></use></svg>
+  <div class="page-content">
+    <div class="container content-inner">
+      @for (section of sections; track section.id) {
+        <section [id]="section.id" class="module" [class.about-module]="section.kind === 'about'" [class.contact-module]="section.kind === 'contact'" [attr.aria-label]="section.label">
+          <div class="module-heading">
+            <p class="eyebrow">{{ section.label }}</p>
+            <h2>{{ section.title }}</h2>
+            @if (section.intro) { <p class="module-intro">{{ section.intro }}</p> }
+          </div>
+          @switch (section.kind) {
+            @case ('cards') {
+              <div class="cards-grid">
+                @for (item of section.items; track $index) {
+                  <article class="info-card" [class.expandable]="!!item.detail">
+                    <span class="card-icon"><svg aria-hidden="true"><use [attr.href]="'images/icons.svg#' + item.icon"></use></svg></span>
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.description }}</p>
+                    @if (item.detail) {
+                      <details>
+                        <summary><span class="more">Saiba mais</span><span class="less">Fechar</span><svg class="icon" aria-hidden="true"><use href="images/icons.svg#chevron"></use></svg></summary>
+                        <p class="card-detail">{{ item.detail }}</p>
+                      </details>
+                    }
+                  </article>
+                }
+              </div>
+            }
+            @case ('about') {
+              @if (lawyer.images.about; as image) {
+                <img class="about-art" [src]="image" alt="" loading="lazy">
+              } @else {
+                <div class="about-symbol" aria-hidden="true"><svg><use href="images/icons.svg#scale"></use></svg></div>
+              }
+            }
+            @case ('contact') {
+              <div class="contact-actions">
+                @if (lawyer.demo) {
+                  <p class="demo-notice"><strong>Modelo demonstrativo</strong><span>Contatos disponíveis apenas nos sites de profissionais reais.</span></p>
+                } @else {
+                  @if (whatsappHref; as href) { <a class="button button-gold" [href]="href" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#whatsapp"></use></svg> WhatsApp</a> }
+                  @if (emailHref; as href) { <a class="button button-outline" [href]="href"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#mail"></use></svg> E-mail</a> }
+                  @if (phoneHref; as href) { <a class="button button-outline" [href]="href"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#phone"></use></svg> {{ lawyer.contact.phone }}</a> }
+                  @if (lawyer.contact.address) { <p>{{ lawyer.contact.address }}</p> }
+                }
+              </div>
+            }
+          }
+        </section>
       }
     </div>
-  </section>
-
-  <section id="atuacao" class="dark-section practice" aria-labelledby="practice-title">
-    <div class="container">
-      <h2 id="practice-title" class="section-kicker">Áreas de atuação</h2>
-      <div class="practice-grid">
-        @for (area of lawyer.practiceAreas; track $index) {
-          <article class="practice-card">
-            <svg class="section-icon" aria-hidden="true"><use [attr.href]="'images/icons.svg#' + area.icon"></use></svg>
-            <h3>{{ area.title }}</h3><p>{{ area.description }}</p>
-          </article>
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="light-section values" aria-labelledby="values-title">
-    <div class="container values-layout">
-      <div class="section-heading"><p class="eyebrow">Diferenciais</p><h2 id="values-title">Princípios da minha atuação</h2></div>
-      <div class="values-grid">
-        @for (value of lawyer.values; track $index) {
-          <article class="value-item">
-            <svg class="section-icon" aria-hidden="true"><use [attr.href]="'images/icons.svg#' + (valueIcons[$index % valueIcons.length])"></use></svg>
-            <h3>{{ value.title }}</h3><p>{{ value.description }}</p>
-          </article>
-        }
-      </div>
-    </div>
-  </section>
-
-  <section id="trajetoria" class="dark-section career" aria-labelledby="career-title">
-    <div class="container">
-      <h2 id="career-title" class="section-kicker">Trajetória e formação</h2>
-      <div class="career-grid">
-        @for (item of lawyer.career; track $index) {
-          <article class="career-item">
-            <svg class="section-icon" aria-hidden="true"><use [attr.href]="'images/icons.svg#' + (careerIcons[$index % careerIcons.length])"></use></svg>
-            <h3>{{ item.title }}</h3><p>{{ item.description }}</p>
-          </article>
-        }
-      </div>
-    </div>
-  </section>
-
-  <section id="contato" class="light-section contact" aria-labelledby="contact-title">
-    <div class="container contact-layout">
-      <div class="section-heading">
-        <p class="eyebrow">Fale comigo</p><h2 id="contact-title">Vamos conversar?</h2>
-        <p>Informações sobre atendimento e áreas de atuação.</p>
-      </div>
-      <div class="contact-details">
-        <p class="contact-line"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#pin"></use></svg><span>{{ lawyer.identity.location }} @if (lawyer.demo) { <small>Localização ilustrativa</small> }</span></p>
-        @if (lawyer.demo) {
-          <p class="contact-line"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#whatsapp"></use></svg><span>WhatsApp <small>Não disponível na demonstração</small></span></p>
-          <p class="contact-line"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#mail"></use></svg><span>E-mail <small>Não disponível na demonstração</small></span></p>
-        } @else {
-          @if (phoneHref; as href) { <a class="contact-line" [href]="href"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#phone"></use></svg>{{ lawyer.contact.phone }}</a> }
-          @if (emailHref; as href) { <a class="contact-line" [href]="href"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#mail"></use></svg>{{ lawyer.contact.email }}</a> }
-          @if (lawyer.contact.address) { <p>{{ lawyer.contact.address }}</p> }
-        }
-      </div>
-      <div class="contact-actions">
-        @if (whatsappHref; as href) {
-          <a class="button button-gold" [href]="href" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#whatsapp"></use></svg> Fale no WhatsApp</a>
-        }
-        @if (emailHref; as href) { <a class="button button-ink" [href]="href">Enviar e-mail</a> }
-        @if (lawyer.demo) {
-          <div class="demo-panel"><strong>Modelo demonstrativo</strong><p>Os canais de contato são ativados somente em sites de profissionais reais.</p></div>
-          <a class="button button-ink" href="#atuacao">Ver áreas de atuação <svg class="icon" aria-hidden="true"><use href="images/icons.svg#chevron"></use></svg></a>
-        }
-      </div>
-    </div>
-  </section>
+  </div>
 </main>
-
 <footer class="site-footer">
   <div class="container footer-inner">
-    <a class="brand" href="#inicio" [attr.aria-label]="lawyer.identity.name + ' — voltar ao início'">
-      @if (lawyer.images.logo) { <img class="brand-logo" [src]="lawyer.images.logo" alt="" width="48" height="48"> }
+    <a class="brand" href="#inicio">
+      @if (lawyer.images.logo) { <img class="brand-logo" [src]="lawyer.images.logo" alt="" width="44" height="44"> }
       @else { <span class="brand-monogram" aria-hidden="true">{{ lawyer.identity.monogram }}</span> }
       <span class="brand-text"><strong>{{ lawyer.identity.name }}</strong><small>{{ lawyer.identity.subtitle }}</small></span>
     </a>
     <nav aria-label="Navegação do rodapé">
       @for (link of nav; track link.id) { <a [href]="'#' + link.id">{{ link.label }}</a> }
     </nav>
-    <div class="footer-social">
-      @if (instagramHref; as href) { <a [href]="href" target="_blank" rel="noopener noreferrer">Instagram</a> }
-      @if (linkedinHref; as href) { <a [href]="href" target="_blank" rel="noopener noreferrer">LinkedIn</a> }
-    </div>
-    @if (lawyer.demo) { <p class="footer-note">Demonstração de portfólio jurídico · Identidade e informações ilustrativas.</p> }
+    @if (instagramHref; as href) { <a [href]="href" target="_blank" rel="noopener noreferrer">Instagram</a> }
+    @if (linkedinHref; as href) { <a [href]="href" target="_blank" rel="noopener noreferrer">LinkedIn</a> }
+    @if (lawyer.demo) { <p class="footer-note">Portfólio demonstrativo · Identidade e informações ilustrativas.</p> }
   </div>
 </footer>
