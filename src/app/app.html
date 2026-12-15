@@ -1,0 +1,9 @@
+<main class="foundation">
+  <span class="monogram" aria-hidden="true">{{ lawyer.identity.monogram }}</span>
+  <p class="eyebrow">{{ lawyer.identity.subtitle }}</p>
+  <h1>{{ lawyer.identity.name }}</h1>
+  <p>{{ lawyer.hero.description }}</p>
+  @if (lawyer.demo) {
+    <p class="demo">Demonstração — personagem fictícia, sem atendimento jurídico.</p>
+  }
+</main>

@@ -1,0 +1,97 @@
+{
+  "demo": true,
+  "identity": {
+    "monogram": "HM",
+    "name": "Dra. Helena Monteiro",
+    "subtitle": "Advocacia e Consultoria Jurídica",
+    "registration": "Registro demonstrativo",
+    "location": "Belo Horizonte — MG"
+  },
+  "hero": {
+    "eyebrow": "Advocacia e consultoria jurídica",
+    "description": "Atuação jurídica com ética, técnica e atendimento humanizado."
+  },
+  "about": {
+    "title": "Compromisso com a sua segurança jurídica",
+    "paragraphs": [
+      "Atuação nas áreas civil, familiar, contratual e empresarial, com atenção às particularidades de cada questão.",
+      "Uma abordagem baseada na escuta atenta, na responsabilidade e na clareza das informações."
+    ]
+  },
+  "practiceAreas": [
+    {
+      "title": "Direito de Família",
+      "description": "Orientação em questões e relações familiares.",
+      "icon": "family"
+    },
+    {
+      "title": "Direito Civil",
+      "description": "Direitos, obrigações e responsabilidade civil.",
+      "icon": "civil"
+    },
+    {
+      "title": "Direito Contratual",
+      "description": "Elaboração e análise de contratos.",
+      "icon": "contract"
+    },
+    {
+      "title": "Direito Empresarial",
+      "description": "Assessoria jurídica e prevenção de riscos.",
+      "icon": "business"
+    }
+  ],
+  "values": [
+    {
+      "title": "Atendimento personalizado",
+      "description": "Atenção às particularidades de cada questão."
+    },
+    {
+      "title": "Atuação técnica",
+      "description": "Análise cuidadosa das questões jurídicas."
+    },
+    {
+      "title": "Comunicação clara",
+      "description": "Informações acessíveis e transparentes."
+    },
+    {
+      "title": "Acompanhamento próximo",
+      "description": "Atenção ao andamento das demandas."
+    }
+  ],
+  "career": [
+    {
+      "title": "Graduação",
+      "description": "Formação em Direito — ilustrativa."
+    },
+    {
+      "title": "Pós-graduação",
+      "description": "Aperfeiçoamento jurídico — ilustrativo."
+    },
+    {
+      "title": "Cursos e atualização",
+      "description": "Educação continuada — ilustrativa."
+    },
+    {
+      "title": "Experiência",
+      "description": "Atuação consultiva e contenciosa — ilustrativa."
+    }
+  ],
+  "contact": {
+    "phone": null,
+    "whatsapp": null,
+    "email": null,
+    "address": null,
+    "instagram": null,
+    "linkedin": null
+  },
+  "images": {
+    "hero": null,
+    "about": null,
+    "logo": null
+  },
+  "seo": {
+    "title": "Dra. Helena Monteiro | Portfólio jurídico demonstrativo",
+    "description": "Modelo demonstrativo de portfólio jurídico, com personagem fictícia. Não presta serviços jurídicos.",
+    "canonical": null
+  }
+}

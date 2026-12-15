@@ -1,0 +1,23 @@
+.foundation {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  text-align: center;
+  background: var(--navy);
+  color: var(--text-light);
+}
+
+.monogram {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  color: var(--gold-light);
+  border: 1px solid var(--gold);
+  padding: .6rem 1rem;
+}
+
+.eyebrow { color: var(--gold-light); letter-spacing: .1em; text-transform: uppercase; font-size: .8rem; }
+h1 { font-size: clamp(2.4rem, 7vw, 5rem); }
+.demo { color: var(--text-light); opacity: .85; font-size: .85rem; }
