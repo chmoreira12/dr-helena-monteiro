@@ -21,22 +21,22 @@
   "practiceAreas": [
     {
       "title": "Direito de Família",
-      "description": "Orientação em questões e relações familiares.",
+      "description": "Orientação em questões familiares, com atenção às particularidades de cada situação.",
       "icon": "family"
     },
     {
       "title": "Direito Civil",
-      "description": "Direitos, obrigações e responsabilidade civil.",
+      "description": "Direitos, obrigações, responsabilidade civil e questões patrimoniais.",
       "icon": "civil"
     },
     {
       "title": "Direito Contratual",
-      "description": "Elaboração e análise de contratos.",
+      "description": "Elaboração, análise e gestão de contratos, com clareza e responsabilidade.",
       "icon": "contract"
     },
     {
       "title": "Direito Empresarial",
-      "description": "Assessoria jurídica e prevenção de riscos.",
+      "description": "Assessoria jurídica a empresas e prevenção de riscos.",
       "icon": "business"
     }
   ],
@@ -85,7 +85,7 @@
     "linkedin": null
   },
   "images": {
-    "hero": null,
+    "hero": "images/helena-hero.webp",
     "about": null,
     "logo": null
   },
