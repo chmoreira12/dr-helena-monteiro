@@ -25,7 +25,7 @@ describe('Legal portfolio', () => {
     expect(element.querySelector('.footer-note')?.textContent).toContain('Portfólio Profissional - ' + lawyer.identity.name);
     expect(element.querySelector('.fiction-note')?.textContent).toContain('Perfil fictício');
     expect(element.querySelector('#contato')?.textContent).not.toContain(lawyer.portfolioWhatsapp!);
-    expect(element.querySelector('#contato')?.textContent).toContain('WhatsApp do portfólio');
+    expect(element.querySelector('#contato')?.textContent).toContain('Fale comigo');
     const external = Array.from(element.querySelectorAll('a[href]')).map(anchor => anchor.getAttribute('href')!).filter(href => !href.startsWith('#'));
     expect(external.length).toBe(1);
     const url = new URL(external[0]);
