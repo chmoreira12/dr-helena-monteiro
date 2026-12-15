@@ -63,3 +63,6 @@ Arquivo src/app/data/lawyer.json: array sections em ordem de exibição. Cada en
 }
 ```
 Identidade, retrato (incluindo alt e dimensões), contatos e SEO continuam no mesmo JSON. Demo mantém contatos inativos. Princípios estão desativados por padrão para reduzir informação sem excluir o conteúdo. Revisar metadados estáticos ao replicar para cliente.
+
+## Apresentação comercial do modelo
+O proprietário pediu conteúdo com aparência realista, sem avisos repetitivos de demonstração, e seu WhatsApp profissional ativo. Textos de formação são exemplos genéricos, sem atribuir instituições, registro OAB válido ou credenciais específicas. Aviso conciso de ficção permanece no rodapé; seção contato identifica o número como do responsável pelo site. `portfolioWhatsapp` é separado de `contact.whatsapp` (cliente real), ativo somente quando demo=true e com mensagem sobre o modelo. Em réplica para profissional real, limpar portfolioWhatsapp, preencher dados verificados de contato/registro e revisar SEO. Manter noindex na demonstração.

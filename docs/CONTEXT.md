@@ -57,3 +57,6 @@ Acrescentar entradas com data, etapa, SHA real, alterações, validação efetiv
 
 ## R02B — retorno visual e ajuste da paleta
 - Proprietário informou melhora substancial do redesign, mas fundo excessivamente branco e cards pouco destacados. Alteração restrita a SCSS e documentação: areia quente, cartões claros com contorno dourado fosco, sombras mais visíveis e altura alinhada, painel Sobre em navy. Preservados hero/retrato, dados, módulos, navegação e interações. Nenhuma dependência nova. Validação visual e npm run validate pendentes.
+
+## R02B — apresentação comercial e WhatsApp
+- Proprietário pediu aparência realista nas informações e autorizou usar seu WhatsApp profissional. Removidos aviso repetitivo no hero, registro demonstrativo e qualificadores de formação; exemplos genéricos preservados, sem criar OAB, instituições ou contatos fictícios ativos. Identificação de ficção no rodapé e destinação do contato no bloco Contato. `portfolioWhatsapp` usa número profissional já informado pelo proprietário; separado dos contatos de advogada. Link wa.me com mensagem pré-preenchida sobre o modelo; noindex preservado, demo=true. Atualizado teste de segurança dos links. Sem deploy, sem dependências novas, validação local pendente.

@@ -4,7 +4,7 @@
     "monogram": "HM",
     "name": "Dra. Helena Monteiro",
     "subtitle": "Advocacia e Consultoria Jurídica",
-    "registration": "Registro demonstrativo",
+    "registration": "",
     "location": "Belo Horizonte — MG"
   },
   "hero": {
@@ -59,31 +59,31 @@
       "id": "trajetoria",
       "label": "Trajetória",
       "title": "Formação e trajetória",
-      "intro": "Perfil profissional ilustrativo.",
+      "intro": "Formação acadêmica, aperfeiçoamento e prática jurídica.",
       "kind": "cards",
       "enabled": true,
       "items": [
         {
           "title": "Graduação",
-          "description": "Formação em Direito — ilustrativa.",
+          "description": "Bacharelado em Direito.",
           "icon": "graduation",
           "detail": ""
         },
         {
           "title": "Pós-graduação",
-          "description": "Aperfeiçoamento jurídico — ilustrativo.",
+          "description": "Estudos em Direito Civil e Processual Civil.",
           "icon": "layers",
           "detail": ""
         },
         {
           "title": "Cursos e atualização",
-          "description": "Educação continuada — ilustrativa.",
+          "description": "Atualização em legislação e prática jurídica.",
           "icon": "book",
           "detail": ""
         },
         {
           "title": "Experiência",
-          "description": "Atuação consultiva e contenciosa — ilustrativa.",
+          "description": "Atuação consultiva e contenciosa.",
           "icon": "briefcase",
           "detail": ""
         }
@@ -127,7 +127,7 @@
       "id": "contato",
       "label": "Contato",
       "title": "Vamos conversar?",
-      "intro": "Informações sobre atendimento e áreas de atuação.",
+      "intro": "Entre em contato pelo WhatsApp para mais informações.",
       "kind": "contact",
       "enabled": true,
       "items": []
@@ -145,13 +145,14 @@
     "hero": "images/helena-hero.webp",
     "about": null,
     "logo": null,
-    "heroAlt": "Retrato profissional de personagem fictícia em um escritório",
+    "heroAlt": "Retrato de Helena Monteiro, personagem fictícia, em escritório jurídico",
     "heroWidth": 1122,
     "heroHeight": 1402
   },
   "seo": {
-    "title": "Dra. Helena Monteiro | Portfólio jurídico demonstrativo",
+    "title": "Dra. Helena Monteiro | Advocacia e Consultoria Jurídica",
     "description": "Modelo demonstrativo de portfólio jurídico, com personagem fictícia. Não presta serviços jurídicos.",
     "canonical": null
-  }
+  },
+  "portfolioWhatsapp": "+55 (21) 98898-1412"
 }

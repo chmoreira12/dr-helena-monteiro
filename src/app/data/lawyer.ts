@@ -18,6 +18,7 @@ export interface PortfolioSection {
 }
 export interface Lawyer {
   demo: boolean;
+  portfolioWhatsapp: string | null;
   identity: { monogram: string; name: string; subtitle: string; registration: string; location: string };
   hero: { eyebrow: string; description: string };
   sections: PortfolioSection[];

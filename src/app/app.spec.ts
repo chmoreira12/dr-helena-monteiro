@@ -20,11 +20,19 @@ describe('Legal portfolio', () => {
     expect(element.querySelectorAll('h1').length).toBe(1);
     expect(element.querySelector('h1')?.textContent).toContain(lawyer.identity.name);
   });
-  it('identifies the demo and does not activate fictitious contacts', async () => {
+  it('identifies the fictional profile and activates only the owner portfolio contact', async () => {
     const { element } = await render();
-    expect(element.querySelector('.demo')?.textContent).toContain('personagem fictícia');
-    for (const anchor of element.querySelectorAll('a[href]')) expect(anchor.getAttribute('href')).toMatch(/^#/);
+    expect(element.querySelector('.footer-note')?.textContent).toContain('fictícias');
+    expect(element.querySelector('.contact-note')?.textContent).toContain('não para atendimento jurídico');
+    const external = Array.from(element.querySelectorAll('a[href]')).map(anchor => anchor.getAttribute('href')!).filter(href => !href.startsWith('#'));
+    expect(external.length).toBe(1);
+    const url = new URL(external[0]);
+    expect(url.origin).toBe('https://wa.me');
+    expect(url.pathname).toBe('/' + lawyer.portfolioWhatsapp!.replace(/\D/g, ''));
+    expect(url.searchParams.get('text')).toContain('modelo de site');
     expect(Object.values(lawyer.contact).every(value => value === null)).toBe(true);
+    expect(lawyer.identity.registration).toBe('');
+    expect(lawyer.demo).toBe(true);
   });
   it('renders all active sections in their configured order', async () => {
     const { element } = await render();

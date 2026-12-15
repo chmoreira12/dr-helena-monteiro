@@ -65,7 +65,6 @@ img { display: block; max-width: 100%; }
 .button-outline { border-color: #ffffff45; color: var(--text-light); background: #ffffff05; }
 .button-outline:hover { background: #ffffff10; }
 .arrow { transform: rotate(-90deg); }
-.demo { margin-top: 23px; font-size: .75rem; color: #bdc2ca; max-width: 380px; }
 .page-content { background: linear-gradient(145deg, var(--ivory) 0%, var(--page-sand) 58%, var(--ivory) 100%); color: var(--ink); }
 .content-inner { display: grid; gap: 0; padding-block: 20px 76px; }
 .module { padding-block: 64px; border-bottom: 1px solid #9a815b35; }
@@ -107,8 +106,8 @@ img { display: block; max-width: 100%; }
 .contact-module .module-intro { color: #d1d6dc; }
 .contact-module :focus-visible { outline-color: var(--gold-light); }
 .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; max-width: 370px; }
-.demo-notice { display: grid; gap: 5px; color: #d1d6dc; font-size: .86rem; }
-.demo-notice strong { color: var(--gold-light); font-size: .9rem; }
+.contact-number { font-size: .93rem; color: var(--text-light); width: 100%; }
+.contact-note { font-size: .78rem; color: #c5cdd6; width: 100%; }
 .site-footer { background: var(--navy-deep); }
 .footer-inner { padding-block: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
 .site-footer nav { gap: 16px; color: #d5d7db; }

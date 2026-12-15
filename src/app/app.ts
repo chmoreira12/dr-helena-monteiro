@@ -17,6 +17,7 @@ export class App {
   protected readonly contactSection = this.sections.find(section => section.kind === 'contact');
   protected readonly firstSection = this.sections.find(section => section.kind !== 'contact');
   protected readonly whatsappHref = this.contactLink('whatsapp');
+  protected readonly portfolioWhatsappHref = this.portfolioLink();
   protected readonly phoneHref = this.contactLink('phone');
   protected readonly emailHref = this.contactLink('email');
   protected readonly instagramHref = this.socialLink(lawyer.contact.instagram, 'instagram.com');
@@ -24,6 +25,13 @@ export class App {
 
   protected toggleMenu(): void { this.menuOpen.update(value => !value); }
   protected closeMenu(): void { this.menuOpen.set(false); }
+
+  private portfolioLink(): string | null {
+    if (!lawyer.demo || !lawyer.portfolioWhatsapp) return null;
+    const digits = lawyer.portfolioWhatsapp.replace(/\D/g, '');
+    if (!/^\d{10,15}$/.test(digits)) return null;
+    return 'https://wa.me/' + digits + '?text=' + encodeURIComponent('Olá! Gostaria de saber mais sobre este modelo de site.');
+  }
 
   private contactLink(kind: 'whatsapp' | 'phone' | 'email'): string | null {
     const value = lawyer.contact[kind];
