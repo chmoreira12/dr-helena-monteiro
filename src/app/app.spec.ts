@@ -23,7 +23,7 @@ describe('Legal portfolio', () => {
   it('identifies the fictional profile and activates only the owner portfolio contact', async () => {
     const { element } = await render();
     expect(element.querySelector('.footer-note')?.textContent).toContain('Portfólio Profissional - ' + lawyer.identity.name);
-    expect(element.querySelector('.fiction-note')?.textContent).toContain('Perfil fictício');
+    expect(element.querySelector('.fiction-note')).toBeNull();
     expect(element.querySelector('#contato')?.textContent).not.toContain(lawyer.portfolioWhatsapp!);
     expect(element.querySelector('#contato')?.textContent).toContain('Fale comigo');
     const external = Array.from(element.querySelectorAll('a[href]')).map(anchor => anchor.getAttribute('href')!).filter(href => !href.startsWith('#'));
